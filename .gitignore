@@ -1,0 +1,72 @@
+# --- Gradle / Kotlin ---
+.gradle
+.kotlin
+**/build/
+!src/**/build/
+*.hprof
+kotlin-js-store/
+
+# --- Local config & secrets ---
+local.properties
+.env
+.env.*
+*.jks
+*.keystore
+keystore.properties
+secrets.properties
+
+# --- IntelliJ / Android Studio / Fleet ---
+.idea
+*.iml
+*.ipr
+*.iws
+out/
+.fleet/
+.vscode/
+captures
+.navigation/
+.externalNativeBuild
+.cxx
+
+# --- Android build outputs ---
+*.apk
+*.aab
+*.ap_
+*.dex
+output-metadata.json
+lint-results*.xml
+lint-results*.html
+
+# --- Xcode / iOS ---
+xcuserdata
+*.xcodeproj/*
+!*.xcodeproj/project.pbxproj
+!*.xcodeproj/xcshareddata/
+!*.xcodeproj/project.xcworkspace/
+!*.xcworkspace/contents.xcworkspacedata
+**/xcshareddata/WorkspaceSettings.xcsettings
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
+DerivedData/
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+Pods/
+Carthage/Build/
+.build/
+.swiftpm/
+
+# --- fastlane ---
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots/**/*.png
+fastlane/test_output
+
+# --- Misc ---
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
