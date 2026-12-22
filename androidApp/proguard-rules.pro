@@ -19,3 +19,11 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+# Keep file names and line numbers so Crashlytics stack traces stay readable;
+# the Crashlytics Gradle plugin uploads the mapping file to de-obfuscate class and method names.
+-keepattributes SourceFile,LineNumberTable
+-renamesourcefileattribute SourceFile
+
+# kotlinx-datetime's TimeZone.toString() uses java.time.zone.ZoneRulesProvider, which Android doesn't have.
+# The app only uses TimeZone.id, so this code never runs; never turn a TimeZone into text on Android.
+-dontwarn java.time.zone.ZoneRulesProvider
