@@ -6,4 +6,7 @@
     <string name="retry">Réessayer</string>
     <string name="refresh_failed">Impossible d’actualiser les départs</string>
     <string name="expected_time">Estimé à %1$s</string>
+    <string name="refresh_departures">Actualiser les départs</string>
+    <string name="departure_description">Ligne %1$s vers %2$s, départ à %3$s</string>
+    <string name="departure_description_delayed">Ligne %1$s vers %2$s, départ à %3$s, en retard, estimé à %4$s</string>
 </resources>

@@ -6,4 +6,7 @@
     <string name="retry">Spróbuj ponownie</string>
     <string name="refresh_failed">Nie udało się odświeżyć odjazdów</string>
     <string name="expected_time">Przewidywany: %1$s</string>
+    <string name="refresh_departures">Odśwież odjazdy</string>
+    <string name="departure_description">Linia %1$s, kierunek %2$s, odjazd %3$s</string>
+    <string name="departure_description_delayed">Linia %1$s, kierunek %2$s, odjazd %3$s, opóźniony, przewidywany odjazd %4$s</string>
 </resources>

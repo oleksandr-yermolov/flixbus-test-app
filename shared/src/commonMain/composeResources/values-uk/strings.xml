@@ -6,4 +6,7 @@
     <string name="retry">Спробувати ще раз</string>
     <string name="refresh_failed">Не вдалося оновити відправлення</string>
     <string name="expected_time">Очікується о %1$s</string>
+    <string name="refresh_departures">Оновити відправлення</string>
+    <string name="departure_description">Лінія %1$s, напрямок %2$s, відправлення о %3$s</string>
+    <string name="departure_description_delayed">Лінія %1$s, напрямок %2$s, відправлення о %3$s, запізнюється, очікується о %4$s</string>
 </resources>

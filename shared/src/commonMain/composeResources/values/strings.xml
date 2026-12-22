@@ -6,4 +6,7 @@
     <string name="retry">Retry</string>
     <string name="refresh_failed">Couldn’t refresh departures</string>
     <string name="expected_time">Expected %1$s</string>
+    <string name="refresh_departures">Refresh departures</string>
+    <string name="departure_description">Line %1$s to %2$s, departs %3$s</string>
+    <string name="departure_description_delayed">Line %1$s to %2$s, departs %3$s, delayed, expected %4$s</string>
 </resources>

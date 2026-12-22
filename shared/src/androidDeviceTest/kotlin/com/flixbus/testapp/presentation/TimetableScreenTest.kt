@@ -1,12 +1,15 @@
 package com.flixbus.testapp.presentation
 
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performCustomAccessibilityActionWithLabel
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeDown
 import com.flixbus.testapp.domain.Departure
@@ -19,6 +22,7 @@ import org.junit.Rule
 import org.junit.Test
 import kotlin.time.Instant
 
+@OptIn(ExperimentalTestApi::class) // performCustomAccessibilityActionWithLabel
 class TimetableScreenTest {
 
     @get:Rule
@@ -35,9 +39,12 @@ class TimetableScreenTest {
         composeRule.onNode(hasScrollAction()).performTouchInput { swipeDown() }
     }
 
+    // Departure rows expose their text only through the screen-reader description.
+    private fun departureRow(direction: String) = hasContentDescription(direction, substring = true)
+
     private fun waitForText(text: String) {
         composeRule.waitUntil(timeoutMillis = 5_000) {
-            composeRule.onAllNodes(hasText(text)).fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodes(hasText(text) or departureRow(text)).fetchSemanticsNodes().isNotEmpty()
         }
     }
 
@@ -51,7 +58,7 @@ class TimetableScreenTest {
         pullToRefresh()
 
         waitForText("Prague")
-        composeRule.onNodeWithText("Prague").assertIsDisplayed()
+        composeRule.onNode(departureRow("Prague")).assertIsDisplayed()
         assertEquals(2, repository.calls)
     }
 
@@ -60,7 +67,7 @@ class TimetableScreenTest {
         repository.results += { timetable() }
         repository.results += { timetable("Prague") }
         showScreen()
-        waitForText("No departures in the next 2 hours")
+        waitForText(NO_DEPARTURES)
 
         pullToRefresh()
 
@@ -78,7 +85,7 @@ class TimetableScreenTest {
         pullToRefresh()
 
         waitForText("Couldn’t refresh departures")
-        composeRule.onNodeWithText("Hamburg").assertIsDisplayed()
+        composeRule.onNode(departureRow("Hamburg")).assertIsDisplayed()
     }
 
     @Test
@@ -110,6 +117,53 @@ class TimetableScreenTest {
         composeRule.onNodeWithText("Retry").assertIsDisplayed()
     }
 
+    @Test
+    fun refreshActionReloadsDeparturesWithoutGesture() {
+        repository.results += { timetable("Hamburg") }
+        repository.results += { timetable("Prague") }
+        showScreen()
+        waitForText("Hamburg")
+
+        composeRule.onNode(departureRow("Hamburg")).performCustomAccessibilityActionWithLabel("Refresh departures")
+
+        waitForText("Prague")
+        assertEquals(2, repository.calls)
+    }
+
+    @Test
+    fun emptyListOffersRefreshAction() {
+        repository.results += { timetable() }
+        repository.results += { timetable("Prague") }
+        showScreen()
+        waitForText(NO_DEPARTURES)
+
+        composeRule.onNodeWithText(NO_DEPARTURES).performCustomAccessibilityActionWithLabel("Refresh departures")
+
+        waitForText("Prague")
+    }
+
+    @Test
+    fun departureRowDescribesDepartureForScreenReaders() {
+        repository.results += {
+            timetable().copy(
+                departures = listOf(
+                    Departure(
+                        id = "late",
+                        lineCode = "N160",
+                        direction = "Prague",
+                        scheduledTime = Instant.parse("2026-12-21T16:00:00Z"),
+                        estimatedTime = Instant.parse("2026-12-21T16:15:00Z"),
+                    ),
+                ),
+            )
+        }
+        showScreen()
+
+        waitForText("Prague")
+        composeRule.onNode(hasContentDescription("Line N160 to Prague, departs 16:00, delayed, expected 16:15"))
+            .assertIsDisplayed()
+    }
+
     private fun timetable(vararg directions: String) = StationTimetable(
         stationName = "Berlin central bus station",
         timeZone = TimeZone.UTC,
@@ -126,6 +180,7 @@ class TimetableScreenTest {
 
     private companion object {
         const val LOAD_FAILED = "Couldn’t load departures. Check your connection and try again."
+        const val NO_DEPARTURES = "No departures in the next 2 hours"
     }
 
     private class FakeRepository : TimetableRepository {

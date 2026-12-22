@@ -6,4 +6,7 @@
     <string name="retry">Erneut versuchen</string>
     <string name="refresh_failed">Abfahrten konnten nicht aktualisiert werden</string>
     <string name="expected_time">Voraussichtlich %1$s</string>
+    <string name="refresh_departures">Abfahrten aktualisieren</string>
+    <string name="departure_description">Linie %1$s nach %2$s, Abfahrt %3$s</string>
+    <string name="departure_description_delayed">Linie %1$s nach %2$s, Abfahrt %3$s, verspätet, voraussichtlich %4$s</string>
 </resources>

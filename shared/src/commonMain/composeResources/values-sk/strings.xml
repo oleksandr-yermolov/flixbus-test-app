@@ -6,4 +6,7 @@
     <string name="retry">Skúsiť znova</string>
     <string name="refresh_failed">Odchody sa nepodarilo obnoviť</string>
     <string name="expected_time">Očakáva sa o %1$s</string>
+    <string name="refresh_departures">Obnoviť odchody</string>
+    <string name="departure_description">Linka %1$s, smer %2$s, odchod o %3$s</string>
+    <string name="departure_description_delayed">Linka %1$s, smer %2$s, odchod o %3$s, mešká, očakáva sa o %4$s</string>
 </resources>
