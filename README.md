@@ -12,6 +12,16 @@ This is a Kotlin Multiplatform project targeting Android, iOS.
     Similarly, if you want to edit the Desktop (JVM) specific part, the [jvmMain](./shared/src/jvmMain/kotlin)
     folder is the appropriate location.
 
+### Setup
+
+The timetable API key is kept out of git. Add it to `local.properties` in the project root (create the file if needed):
+
+```properties
+flixbus.apiKey=<your API key>
+```
+
+The build stops with a message naming this step if the key is missing.
+
 ### Running the apps
 
 Use the run configurations provided by the run widget in your IDE's toolbar. You can also use these commands and options:
