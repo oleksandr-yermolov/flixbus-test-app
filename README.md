@@ -1,18 +1,30 @@
-This is a Kotlin Multiplatform project targeting Android, iOS.
+# FlixBus Departures
 
-* [/iosApp](./iosApp/iosApp) contains an iOS application. Even if you’re sharing your UI with Compose Multiplatform,
-  you need this entry point for your iOS app. This is also where you should add SwiftUI code for your project.
+A one-screen timetable showing bus departures from **Berlin central bus station** for the next 2 hours.
+Built with Kotlin Multiplatform and Compose Multiplatform: the UI and all logic are shared, so the same app runs on Android and iOS.
 
-* [/shared](./shared/src) is for code that will be shared across your Compose Multiplatform applications.
-  It contains several subfolders:
-  - [commonMain](./shared/src/commonMain/kotlin) is for code that’s common for all targets.
-  - Other folders are for Kotlin code that will be compiled for only the platform indicated in the folder name.
-    For example, if you want to use Apple’s CoreCrypto for the iOS part of your Kotlin app,
-    the [iosMain](./shared/src/iosMain/kotlin) folder would be the right place for such calls.
-    Similarly, if you want to edit the Desktop (JVM) specific part, the [jvmMain](./shared/src/jvmMain/kotlin)
-    folder is the appropriate location.
+| Android | iOS | iOS in German |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/android-timetable.png" width="250" alt="Android: departures from Berlin central bus station with line codes, directions, times and expected times for delayed buses"> | <img src="docs/screenshots/ios-timetable.png" width="250" alt="iOS: the same departures list"> | <img src="docs/screenshots/ios-german.png" width="250" alt="iOS in German: interface and station names translated, for example Berlin ZOB and München ZOB"> |
 
-### Setup
+| Loading | Error, with Retry |
+|:---:|:---:|
+| <img src="docs/screenshots/android-loading.png" width="250" alt="Android: green header titled Departures with a loading spinner"> | <img src="docs/screenshots/android-error.png" width="250" alt="Android: message saying departures couldn't be loaded, with a green Retry button"> |
+
+## Features
+
+- **Timetable**: line code, direction and departure time for every bus in the next 2 hours, earliest first.
+- **Station time zone**: times are always shown in the station's time zone (`Europe/Berlin`), never the device's. A phone set to New York still shows Berlin times.
+- **Delays**: when real-time data says a bus is at least a minute late, the row also shows the expected time ("Expected 15:10"). Late buses scheduled before the 2-hour window are still listed, because the API returns them.
+- **Refresh**: pull to refresh. If a refresh fails, the current list stays on screen and a short message appears.
+- **States**: loading, error with a Retry button, and "No departures in the next 2 hours".
+- **Languages**: English, German, French, Polish, Ukrainian, Slovak and Spanish. Station and direction names come translated from the API too, because every request sends the device language.
+- **Accessibility**:
+  - Screen readers read each row as one sentence, e.g. "Line N3260 to Amsterdam Sloterdijk, departs 08:20, delayed, expected 15:10".
+  - A "Refresh departures" accessibility action replaces the pull gesture for TalkBack, VoiceOver and Switch Access users.
+  - Text scales with the system setting without being cut off.
+
+## Setup
 
 The timetable API key is kept out of git. Add it to `local.properties` in the project root (create the file if needed):
 
@@ -20,23 +32,47 @@ The timetable API key is kept out of git. Add it to `local.properties` in the pr
 flixbus.apiKey=<your API key>
 ```
 
-The build stops with a message naming this step if the key is missing.
+The build stops with a message naming this step if the key is missing. At build time, the `generateApiConfig` task in `shared/build.gradle.kts` turns it into a constant.
 
-### Running the apps
+## Running the apps
 
-Use the run configurations provided by the run widget in your IDE's toolbar. You can also use these commands and options:
+- **Android**: use the `androidApp` run configuration in Android Studio, or `./gradlew :androidApp:installDebug`.
+- **iOS**: open [`iosApp/iosApp.xcodeproj`](./iosApp) in Xcode and run the `iosApp` scheme.
 
-- Android app: `./gradlew :androidApp:assembleDebug`
-- iOS app: open the [/iosApp](./iosApp) directory in Xcode and run it from there.
+Supported versions: **Android 11+** (API 30) and **iOS 18.2+**.
 
-### Running tests
+## Tests
 
-Use the run button in your IDE's editor gutter, or run tests using Gradle tasks:
+| Command | What runs |
+|---|---|
+| `./gradlew :shared:testAndroidHostTest` | Shared unit tests on the JVM |
+| `./gradlew :shared:iosSimulatorArm64Test` | The same shared unit tests on the iOS simulator |
+| `./gradlew :shared:connectedAndroidDeviceTest` | Compose UI tests plus the shared tests; needs a running emulator or device set to English |
 
-- Android tests: `./gradlew :shared:testAndroidHostTest`
-- iOS tests: `./gradlew :shared:iosSimulatorArm64Test`
-- Android UI tests (needs a running emulator or device): `./gradlew :shared:connectedAndroidDeviceTest`
+- **Shared unit tests** (`shared/src/commonTest`):
+  - **Repository:** request URL, parameters and language header; JSON parsing against a trimmed real response; HTTP errors.
+  - **Use case:** the 2-hour window and sorting.
+  - **ViewModel:** times formatted in the station's time zone (tested with a non-Berlin zone), the error and retry flow, and a failed refresh keeping the list.
+- **UI tests** (`shared/src/androidDeviceTest`):
+  - pull-to-refresh, including on an empty list;
+  - the error screen and Retry;
+  - the screen-reader description and the Refresh accessibility action.
 
----
+## Architecture
 
-Learn more about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html)…
+MVVM with a single immutable UI state and one-way data flow. All code lives in `shared/src/commonMain/kotlin/com/flixbus/testapp/`:
+
+| Package | Contents |
+|---|---|
+| `data/network` | Ktor client setup, response models (only the fields the app uses) |
+| `data` | `TimetableRepositoryImpl` (API call) and `TimetableMapper` (response → domain) |
+| `domain` | `Departure`, `StationTimetable`, the `TimetableRepository` interface and `GetUpcomingDeparturesUseCase` (2-hour window, sorting) |
+| `presentation` | `TimetableViewModel` (exposes one `StateFlow<TimetableUiState>`), `TimetableUiMapper` (formats times in the station's zone), `TimetableScreen` (Compose UI) |
+| `di` | Koin module |
+
+
+## Things to improve
+
+- **Contrast:** white text on the green header and Retry button has a contrast ratio of 1.7:1, below the WCAG 4.5:1 minimum.
+- **API assumption:** a response without a `rides` list is treated as "no departures"; a real empty window hasn't been observed.
+- **Modularization:** current implementation allows to keep it simple in separate directories, but with scale we might want to extract feature/layers to separate modules/libraries
