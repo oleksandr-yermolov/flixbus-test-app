@@ -3,6 +3,7 @@ package com.flixbus.testapp.data
 import com.flixbus.testapp.data.network.configureApi
 import com.flixbus.testapp.data.network.deviceLanguageTag
 import com.flixbus.testapp.domain.Departure
+import com.flixbus.testapp.logging.RecordingLogger
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
@@ -23,13 +24,14 @@ class TimetableRepositoryImplTest {
     private val from = Instant.parse("2026-12-21T15:02:12.485Z")
     private val to = Instant.parse("2026-12-21T17:02:12.485Z")
     private var lastRequest: HttpRequestData? = null
+    private val logger = RecordingLogger()
 
     private fun repository(body: String, status: HttpStatusCode = HttpStatusCode.OK): TimetableRepositoryImpl {
         val engine = MockEngine { request ->
             lastRequest = request
             respond(body, status, headersOf(HttpHeaders.ContentType, "application/json"))
         }
-        return TimetableRepositoryImpl(HttpClient(engine) { configureApi() })
+        return TimetableRepositoryImpl(HttpClient(engine) { configureApi() }, logger)
     }
 
     @Test
@@ -57,6 +59,7 @@ class TimetableRepositoryImplTest {
             ),
             timetable.departures,
         )
+        assertTrue(logger.entries.single().startsWith("I/TimetableRepository: Loaded 2 departures"))
     }
 
     @Test

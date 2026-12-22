@@ -3,6 +3,7 @@ package com.flixbus.testapp.presentation
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.flixbus.testapp.domain.GetUpcomingDeparturesUseCase
+import com.flixbus.testapp.logging.AppLogger
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -13,6 +14,7 @@ import kotlin.coroutines.cancellation.CancellationException
 
 class TimetableViewModel(
     private val getUpcomingDepartures: GetUpcomingDeparturesUseCase,
+    private val logger: AppLogger,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow<TimetableUiState>(TimetableUiState.Loading)
@@ -38,7 +40,13 @@ class TimetableViewModel(
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                current?.copy(isRefreshing = false, refreshFailed = true) ?: TimetableUiState.Error
+                if (current == null) {
+                    logger.error(TAG, "Couldn't load departures", e)
+                    TimetableUiState.Error
+                } else {
+                    logger.warn(TAG, "Couldn't refresh departures, keeping ${current.departures.size} on screen", e)
+                    current.copy(isRefreshing = false, refreshFailed = true)
+                }
             }
         }
     }
@@ -47,5 +55,9 @@ class TimetableViewModel(
         _uiState.update {
             (it as? TimetableUiState.Content)?.copy(refreshFailed = false) ?: it
         }
+    }
+
+    private companion object {
+        const val TAG = "TimetableViewModel"
     }
 }

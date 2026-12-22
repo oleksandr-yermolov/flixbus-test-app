@@ -4,6 +4,7 @@ import com.flixbus.testapp.domain.Departure
 import com.flixbus.testapp.domain.GetUpcomingDeparturesUseCase
 import com.flixbus.testapp.domain.StationTimetable
 import com.flixbus.testapp.domain.TimetableRepository
+import com.flixbus.testapp.logging.RecordingLogger
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -20,6 +21,7 @@ import kotlin.time.Instant
 class TimetableViewModelTest {
 
     private val repository = FakeRepository()
+    private val logger = RecordingLogger()
 
     @BeforeTest
     fun setUp() = Dispatchers.setMain(UnconfinedTestDispatcher())
@@ -27,7 +29,7 @@ class TimetableViewModelTest {
     @AfterTest
     fun tearDown() = Dispatchers.resetMain()
 
-    private fun viewModel() = TimetableViewModel(GetUpcomingDeparturesUseCase(repository))
+    private fun viewModel() = TimetableViewModel(GetUpcomingDeparturesUseCase(repository), logger)
 
     @Test
     fun showsTimesInStationTimeZone() {
@@ -54,6 +56,7 @@ class TimetableViewModelTest {
         repository.result = { error("offline") }
         val viewModel = viewModel()
         assertEquals(TimetableUiState.Error, viewModel.uiState.value)
+        assertEquals(listOf("E/TimetableViewModel: Couldn't load departures"), logger.entries)
 
         repository.result = { timetable("Europe/Berlin") }
         viewModel.refresh()
@@ -70,6 +73,7 @@ class TimetableViewModelTest {
         repository.result = { error("offline") }
         viewModel.refresh()
         assertEquals(loaded.copy(refreshFailed = true), viewModel.uiState.value)
+        assertEquals(listOf("W/TimetableViewModel: Couldn't refresh departures, keeping 2 on screen"), logger.entries)
 
         viewModel.onRefreshErrorShown()
         assertEquals(loaded, viewModel.uiState.value)

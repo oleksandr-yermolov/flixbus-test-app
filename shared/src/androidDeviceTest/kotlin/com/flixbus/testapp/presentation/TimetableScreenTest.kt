@@ -16,6 +16,7 @@ import com.flixbus.testapp.domain.Departure
 import com.flixbus.testapp.domain.GetUpcomingDeparturesUseCase
 import com.flixbus.testapp.domain.StationTimetable
 import com.flixbus.testapp.domain.TimetableRepository
+import com.flixbus.testapp.logging.RecordingLogger
 import kotlinx.datetime.TimeZone
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -31,7 +32,7 @@ class TimetableScreenTest {
     private val repository = FakeRepository()
 
     private fun showScreen() {
-        val viewModel = TimetableViewModel(GetUpcomingDeparturesUseCase(repository))
+        val viewModel = TimetableViewModel(GetUpcomingDeparturesUseCase(repository), RecordingLogger())
         composeRule.setContent { MaterialTheme { TimetableScreen(viewModel) } }
     }
 
