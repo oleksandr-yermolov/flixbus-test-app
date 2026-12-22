@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_title">Abfahrten</string>
+    <string name="times_in_zone">Zeitzone: %1$s</string>
+    <string name="no_departures">Keine Abfahrten in den nächsten 2 Stunden</string>
+    <string name="load_failed">Abfahrten konnten nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.</string>
+    <string name="retry">Erneut versuchen</string>
+    <string name="refresh_failed">Abfahrten konnten nicht aktualisiert werden</string>
+    <string name="expected_time">Voraussichtlich %1$s</string>
+</resources>

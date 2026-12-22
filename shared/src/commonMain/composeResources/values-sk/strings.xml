@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_title">Odchody</string>
+    <string name="times_in_zone">Časové pásmo: %1$s</string>
+    <string name="no_departures">Žiadne odchody v najbližších 2 hodinách</string>
+    <string name="load_failed">Odchody sa nepodarilo načítať. Skontrolujte pripojenie a skúste to znova.</string>
+    <string name="retry">Skúsiť znova</string>
+    <string name="refresh_failed">Odchody sa nepodarilo obnoviť</string>
+    <string name="expected_time">Očakáva sa o %1$s</string>
+</resources>

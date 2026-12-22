@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_title">Odjazdy</string>
+    <string name="times_in_zone">Strefa czasowa: %1$s</string>
+    <string name="no_departures">Brak odjazdów w ciągu najbliższych 2 godzin</string>
+    <string name="load_failed">Nie udało się wczytać odjazdów. Sprawdź połączenie i spróbuj ponownie.</string>
+    <string name="retry">Spróbuj ponownie</string>
+    <string name="refresh_failed">Nie udało się odświeżyć odjazdów</string>
+    <string name="expected_time">Przewidywany: %1$s</string>
+</resources>

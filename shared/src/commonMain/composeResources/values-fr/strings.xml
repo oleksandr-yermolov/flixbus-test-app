@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_title">Départs</string>
+    <string name="times_in_zone">Fuseau horaire&#160;: %1$s</string>
+    <string name="no_departures">Aucun départ dans les 2 prochaines heures</string>
+    <string name="load_failed">Impossible de charger les départs. Vérifiez votre connexion et réessayez.</string>
+    <string name="retry">Réessayer</string>
+    <string name="refresh_failed">Impossible d’actualiser les départs</string>
+    <string name="expected_time">Estimé à %1$s</string>
+</resources>

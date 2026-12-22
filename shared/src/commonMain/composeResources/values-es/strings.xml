@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_title">Salidas</string>
+    <string name="times_in_zone">Zona horaria: %1$s</string>
+    <string name="no_departures">No hay salidas en las próximas 2 horas</string>
+    <string name="load_failed">No se pudieron cargar las salidas. Comprueba tu conexión e inténtalo de nuevo.</string>
+    <string name="retry">Reintentar</string>
+    <string name="refresh_failed">No se pudieron actualizar las salidas</string>
+    <string name="expected_time">Prevista: %1$s</string>
+</resources>
