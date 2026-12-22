@@ -1,6 +1,7 @@
 package com.flixbus.testapp.data
 
 import com.flixbus.testapp.data.network.configureApi
+import com.flixbus.testapp.data.network.deviceLanguageTag
 import com.flixbus.testapp.domain.Departure
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
@@ -68,6 +69,7 @@ class TimetableRepositoryImplTest {
         assertEquals("2026-12-21T15:02:12.485Z", url.parameters["from"])
         assertEquals("2026-12-21T17:02:12.485Z", url.parameters["to"])
         assertTrue(!url.parameters["apiKey"].isNullOrBlank())
+        assertEquals(deviceLanguageTag(), lastRequest!!.headers[HttpHeaders.AcceptLanguage])
     }
 
     @Test
