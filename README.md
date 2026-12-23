@@ -82,3 +82,5 @@ MVVM with a single immutable UI state and one-way data flow. All code lives in `
 - **Modularization:** current implementation allows to keep it simple in separate directories, but with scale we might want to extract feature/layers to separate modules/libraries
 - **App Icon:** add real product icon instead of template icon
 - **Release signing:** add release builds signing for proper app/play-store release process
+- **Caching/offline first:** could be useful, but users may prefer having accurate, up-to-date information - or no information at all - rather than relying on potentially outdated cached data. Ultimately, it depends on the business decision.
+- **Periodic data fetch:** if user stays on the screen it may be useful to add periodic updates, so user has more accurate information
