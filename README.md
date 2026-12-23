@@ -7,9 +7,9 @@ Built with Kotlin Multiplatform and Compose Multiplatform: the UI and all logic 
 |:---:|:---:|:---:|
 | <img src="docs/screenshots/android-timetable.png" width="250" alt="Android: departures from Berlin central bus station with line codes, directions, times and expected times for delayed buses"> | <img src="docs/screenshots/ios-timetable.png" width="250" alt="iOS: the same departures list"> | <img src="docs/screenshots/ios-german.png" width="250" alt="iOS in German: interface and station names translated, for example Berlin ZOB and München ZOB"> |
 
-| Loading | Error, with Retry |
-|:---:|:---:|
-| <img src="docs/screenshots/android-loading.png" width="250" alt="Android: green header titled Departures with a loading spinner"> | <img src="docs/screenshots/android-error.png" width="250" alt="Android: message saying departures couldn't be loaded, with a green Retry button"> |
+| Loading | Error, with Retry | Dark mode (iOS) |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/android-loading.png" width="250" alt="Android: green header titled Departures with a loading spinner"> | <img src="docs/screenshots/android-error.png" width="250" alt="Android: message saying departures couldn't be loaded, with a green Retry button"> | <img src="docs/screenshots/ios-dark.png" width="250" alt="iOS in dark mode: the departures list in light text on a dark background under the green header"> |
 
 ## Features
 

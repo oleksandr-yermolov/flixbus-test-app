@@ -192,7 +192,6 @@ private fun DepartureRow(departure: DepartureUiModel, accessibilityActions: List
             Text(
                 text = departure.direction,
                 style = MaterialTheme.typography.bodyLarge,
-                color = Color.Black,
             )
             Text(
                 text = departure.lineCode,

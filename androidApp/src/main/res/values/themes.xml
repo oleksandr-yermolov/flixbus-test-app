@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Window theme shown before Compose draws (and the Android 12+ splash screen).
+         The background matches Material 3's, so launch has no color jump. -->
+    <style name="Theme.FlixBusTestApp" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#FFFEF7FF</item>
+    </style>
+</resources>
