@@ -76,3 +76,5 @@ MVVM with a single immutable UI state and one-way data flow. All code lives in `
 - **Contrast:** white text on the green header and Retry button has a contrast ratio of 1.7:1, below the WCAG 4.5:1 minimum.
 - **API assumption:** a response without a `rides` list is treated as "no departures"; a real empty window hasn't been observed.
 - **Modularization:** current implementation allows to keep it simple in separate directories, but with scale we might want to extract feature/layers to separate modules/libraries
+- **App Icon:** add real product icon instead of template icon
+- **Release signing:** add release builds signing for proper app/play-store release process
