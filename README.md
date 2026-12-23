@@ -41,6 +41,10 @@ The build stops with a message naming this step if the key is missing. At build 
 
 Supported versions: **Android 11+** (API 30) and **iOS 18.2+**.
 
+## Versioning
+
+Version names follow [semantic versioning](https://semver.org) (`MAJOR.MINOR.PATCH`): `versionName` in `androidApp/build.gradle.kts` and `MARKETING_VERSION` in `iosApp/Configuration/Config.xcconfig`. The build numbers next to them (`versionCode`, `CURRENT_PROJECT_VERSION`) go up by one for every release.
+
 ## Tests
 
 | Command | What runs |
